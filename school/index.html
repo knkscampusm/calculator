@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>특목고·자사고 및 본원지정우수고 안내</title>
-<meta name="description" content="특목고, 전국·광역 자사고 및 본원지정우수고 목록을 확인하세요.">
+<meta name="description" content="출신 고등학교가 특목고, 전국·광역 자사고, 본원지정우수고에 해당하는지 검색해 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://knkscampusm.github.io/calculator/school/">
 <meta property="og:title" content="특목고·자사고 및 본원지정우수고 안내">
-<meta property="og:description" content="특목고, 전국·광역 자사고 및 본원지정우수고 목록을 확인하세요.">
+<meta property="og:description" content="출신 고등학교가 특목고, 전국·광역 자사고, 본원지정우수고에 해당하는지 검색해 보세요.">
 <meta property="og:image" content="https://knkscampusm.github.io/calculator/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#3dbbb1">
@@ -18,48 +18,63 @@
 <style>
 :root{
   --teal:#3dbbb1; --teal-dark:#2a958c; --teal-soft:#e6f6f4;
-  --ink:#333; --sub:#6b6b6b; --line:#dcdcdc; --bg:#f0f0f0; --card:#fff;
+  --ink:#333; --sub:#6b6b6b; --mute:#999; --line:#e2e2e2; --bg:#f0f0f0; --card:#fff;
   --warn:#c0392b;
   font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   color:var(--ink);
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);line-height:1.55;word-break:keep-all;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);line-height:1.55;word-break:keep-all;-webkit-text-size-adjust:100%;padding-bottom:env(safe-area-inset-bottom,0px)}
 .wrap{max-width:980px;margin:0 auto;padding:28px 16px 48px}
 h1{font-size:1.55rem;margin:0 0 18px;letter-spacing:-.02em}
-
-.notice{background:var(--teal-soft);border-left:4px solid var(--teal);padding:12px 16px;border-radius:0 8px 8px 0;margin-bottom:16px;font-size:.93rem}
+.notice{background:var(--teal-soft);border-left:4px solid var(--teal);padding:12px 16px;border-radius:0 8px 8px 0;margin-bottom:14px;font-size:.93rem}
 .notice p{margin:0}
-.notice p+p{margin-top:4px;color:var(--sub);font-size:.85rem}
 
-.cat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-.cat-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:10px;font-weight:600}
-.cat-item .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex:none}
+/* 검색 */
+.sticky{position:sticky;top:0;z-index:10;background:var(--bg);margin:0 -16px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px}
+.sbox{position:relative}
+.sbox input{width:100%;height:54px;border:2px solid var(--teal);border-radius:12px;background:#fff;font:inherit;font-size:17px;padding:0 48px 0 46px;color:var(--ink);-webkit-appearance:none;appearance:none}
+.sbox input::placeholder{color:#aaa}
+.sbox input:focus{outline:none;box-shadow:0 0 0 4px rgba(61,187,177,.18)}
+.sbox input::-webkit-search-cancel-button{display:none}
+.sbox .ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:20px;height:20px;pointer-events:none}
+.sbox .x{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:none;background:none;border-radius:50%;font-size:1.05rem;color:var(--mute);cursor:pointer;display:none;touch-action:manipulation}
+.sbox .x.on{display:block}
 
-.search{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
-.search label{display:block;font-size:.75rem;color:var(--sub);font-weight:600;margin-bottom:6px}
-.sbox{display:flex;gap:8px}
-.sbox input{flex:1;min-width:0;height:42px;border:1px solid var(--line);border-radius:6px;background:#fff;font:inherit;font-size:16px;padding:0 12px;color:var(--ink);-webkit-appearance:none;appearance:none}
-.sbox input:focus{outline:2px solid var(--teal);outline-offset:0;border-color:var(--teal)}
-.sbox button{font:inherit;font-size:.9rem;border-radius:6px;padding:0 14px;min-height:42px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--sub)}
-.sbox button:hover{border-color:var(--teal)}
-.sres{margin-top:10px;font-size:.88rem;border-radius:6px;padding:8px 12px;display:none}
-.sres.ok{display:block;background:var(--teal-soft);color:var(--teal-dark);font-weight:600}
-.sres.no{display:block;background:var(--bg);color:var(--sub)}
+.res{margin-top:10px;display:none}
+.res.on{display:block}
+.rcard{background:#fff;border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.rcard.ok{border:2px solid var(--teal)}
+.rcard.no{border:1px solid var(--line)}
+.rcard .mk{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:1rem}
+.rcard.ok .mk{background:var(--teal);color:#fff}
+.rcard.no .mk{background:#f3f3f3;color:var(--mute)}
+.rcard .nm{font-size:1.1rem;font-weight:700}
+.rcard .tg{font-size:.85rem;color:var(--teal-dark);font-weight:600}
+.rcard.no .tg{color:var(--warn)}
+.rcard .sm{font-size:.78rem;color:var(--sub);margin-top:2px}
+.rlist{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;max-height:min(50vh,320px);overflow-y:auto}
+.rlist .cnt{font-size:.78rem;color:var(--sub);padding:9px 16px 3px}
+.rlist button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;font-size:1rem;background:none;border:none;border-top:1px solid #f0f0f0;padding:0 16px;min-height:50px;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.rlist .cnt+button{border-top:none}
+.rlist button:active,.rlist button:hover{background:var(--teal-soft)}
+.rlist button small{color:var(--teal-dark);font-size:.8rem;font-weight:600;flex:none}
 
-.rows-head{display:flex;align-items:center;justify-content:space-between;margin:20px 0 8px}
-.rows-head h2{font-size:1rem;margin:0}
-.rows-head span{font-size:.8rem;color:var(--sub)}
-.rows{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
-.box{background:var(--card);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
-.box h3{margin:0;background:var(--teal);color:#fff;font-size:.95rem;font-weight:600;padding:9px 14px;display:flex;justify-content:space-between}
-.box h3 small{font-weight:500;opacity:.85}
-.chips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px 14px}
-.chip{background:var(--bg);border-radius:6px;padding:5px 10px;font-size:.9rem;transition:background .15s,color .15s,box-shadow .15s}
-.chip.hit{background:var(--teal);color:#fff;font-weight:600}
-.rows.filtering .chip:not(.hit){opacity:.4}
+/* 목록 */
+.list{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;margin-top:8px}
+.col{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px}
+.card-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.card-h h2{font-size:1rem;margin:0;display:flex;align-items:center;gap:8px}
+.card-h h2::before{content:"";width:4px;height:15px;border-radius:2px;background:var(--teal)}
+.card-h span{font-size:.78rem;color:var(--mute)}
+.grp+.grp{margin-top:12px;padding-top:12px;border-top:1px dashed #e8e8e8}
+.grp-t{font-size:.78rem;color:var(--sub);font-weight:600;margin-bottom:6px}
+.grp-t small{font-weight:400;color:var(--mute);margin-left:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;font-size:.88rem;transition:background .15s,color .15s,opacity .15s}
+.chip.hit{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+.filtering .chip:not(.hit){opacity:.3}
 
 .logo{margin-top:36px;text-align:center}
 .logo img{display:inline-block;height:auto;max-width:164px}
@@ -67,14 +82,14 @@ h1{font-size:1.55rem;margin:0 0 18px;letter-spacing:-.02em}
 
 @media (max-width:760px){
   .wrap{padding:20px 12px 40px}
-  h1{font-size:1.3rem}
+  .sticky{margin:0 -12px;padding-left:12px;padding-right:12px}
+  h1{font-size:1.3rem;margin-bottom:14px}
   h1 span{display:block}
   .notice{padding:10px 12px;font-size:.88rem}
-  .cat,.rows{grid-template-columns:1fr;gap:10px}
-  .cat-item{padding:12px 14px}
-  .search{padding:12px}
-  .box h3{padding:7px 12px;font-size:.9rem}
-  .chips{padding:10px 12px 12px}
+  .list,.col{gap:10px}
+  .list{grid-template-columns:1fr}
+  .card{padding:14px 14px 12px}
+  .chip{padding:5px 11px}
 }
 </style>
 </head>
@@ -82,83 +97,154 @@ h1{font-size:1.55rem;margin:0 0 18px;letter-spacing:-.02em}
 <div class="wrap">
   <h1><span>2028학년도</span> <span>특목고·자사고 및 본원지정우수고</span></h1>
 
-  <div class="notice">
-    <p>특목고, 전국·광역 자사고 및 아래 본원지정우수고 출신 학생이 해당됩니다.</p>
-  </div>
-
-  <div class="cat">
-    <div class="cat-item"><span class="dot"></span>특목고</div>
-    <div class="cat-item"><span class="dot"></span>전국·광역 자사고</div>
-  </div>
-
-  <div class="search">
-    <label for="q">본원지정우수고 검색</label>
+  <div class="sticky">
     <div class="sbox">
-      <input id="q" type="search" placeholder="학교명을 입력하세요 (예: 서현고)" autocomplete="off" enterkeyhint="search">
-      <button type="button" id="qClear">지우기</button>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3dbbb1" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="출신 학교명을 검색하세요" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="학교명 검색">
+      <button type="button" class="x" id="qx" aria-label="검색어 지우기">✕</button>
     </div>
-    <div class="sres" id="sres"></div>
+    <div class="res" id="res"></div>
   </div>
 
-  <div class="rows-head">
-    <h2>본원지정우수고</h2>
-    <span id="total"></span>
-  </div>
-  <div class="rows" id="rows"></div>
+  <div class="list" id="list"><div class="col" id="colL"></div><div class="col" id="colR"></div></div>
 
   <footer class="logo"><img src="data:image/png;base64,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" alt="강남대성기숙 의대관" width="164" height="38"></footer>
   <p class="ver">최종 수정일 2026.12.09</p>
 </div>
 
 <script>
-const SCHOOLS = [
-  ['경기권', ['서현고', '늘푸른고', '낙생고', '분당중앙고', '분당대진고', '수지고', '용인홍천고', '한민고', '화성고']],
-  ['경상권', ['대구경신고', '대륜고', '능인고', '대구여고', '정화여고', '대구혜화여고', '오상고', '경주고']],
-  ['전라권', ['광주서석고', '고려고', '전주고', '전일고', '전주한일고']],
-  ['충청권', ['세광고', '교원대부고', '천안복자여고', '충남고', '공주사대부고', '공주한일고']],
-  ['제주권', ['남녕고', '대기고']]
+// ───── 데이터 ─────
+const SECTIONS = [
+  { c: 'sp', col: 'L', title: '특목고', type: true, groups: [[null, ['과학고', '외국어고', '국제고']]] },
+  { c: 'nat', col: 'L', title: '전국 자사고', groups: [[null, ['외대부고', '상산고', '민사고', '하나고', '북일고', '포항제철고', '광양제철고', '김천고', '인천하늘고', '현대청운고']]] },
+  { c: 'reg', col: 'L', title: '광역 자사고', groups: [
+    ['서울', ['경희고', '배재고', '보인고', '선덕고', '세화고', '세화여고', '신일고', '양정고', '이화여고', '중동고', '중앙고', '한대부고', '현대고', '휘문고']],
+    ['서울 외', ['안산동산고', '인천포스코고', '충남삼성고', '대전대성고', '대전대신고', '계성고', '부일고', '해운대고']]
+  ]},
+  { c: 'ours', col: 'R', title: '본원지정우수고', groups: [
+    ['경기권', ['서현고', '늘푸른고', '낙생고', '분당중앙고', '분당대진고', '수지고', '용인홍천고', '한민고', '화성고']],
+    ['경상권', ['대구경신고', '대륜고', '능인고', '대구여고', '정화여고', '대구혜화여고', '오상고', '경주고']],
+    ['전라권', ['광주서석고', '고려고', '전주고', '전일고', '전주한일고']],
+    ['충청권', ['세광고', '교원대부고', '천안복자여고', '충남고', '공주사대부고', '공주한일고']],
+    ['제주권', ['남녕고', '대기고']]
+  ]}
 ];
+// 특목고 내부 목록 (화면에는 유형만 표시, 검색 시 해당 유형에 색칠)
+const SP_LIST = {
+  '과학고': ['세종과학고', '한성과학고', '부산과학고', '부산일과학고', '인천과학고', '인천진산과학고', '대구일과학고', '울산과학고', '대전동신과학고', '경기북과학고',
+    '강원과학고', '충북과학고', '충남과학고', '전북과학고', '전남과학고', '경북과학고', '경산과학고', '경남과학고', '창원과학고', '제주과학고'],
+  '외국어고': ['대원외고', '대일외고', '명덕외고', '서울외고', '이화외고', '한영외고', '경기외고', '고양외고', '과천외고', '김포외고', '동두천외고', '성남외고', '수원외고', '안양외고',
+    '미추홀외고', '인천외고', '부산외고', '부산국제외고', '대구외고', '대전외고', '울산외고', '강원외고', '청주외고', '충남외고', '전북외고', '전남외고', '경북외고', '경남외고', '김해외고', '제주외고'],
+  '국제고': ['청심국제고', '동탄국제고', '부산국제고', '고양국제고', '인천국제고', '서울국제고', '세종국제고', '대구국제고']
+};
+const CAT_NAME = { sp: '특목고', nat: '전국 자사고', reg: '광역 자사고', ours: '본원지정우수고' };
+// 다른 이름으로 검색해도 찾도록
+const ALIAS = {
+  '외대부고': ['한국외대부고', '용인외대부고', '용인한국외대부고', '외대부속고'],
+  '민사고': ['민족사관고'],
+  '한대부고': ['한양대부고', '한양대사대부고'],
+  '부일고': ['부일외고'],
+  '교원대부고': ['한국교원대부고'],
+  '공주사대부고': ['공주대사대부고'],
+  '인천하늘고': ['하늘고'],
+  '인천포스코고': ['포스코고'],
+  '충남삼성고': ['삼성고'],
+  '안산동산고': ['동산고'],
+  '포항제철고': ['포철고'],
+  '광양제철고': ['광양제철'],
+};
 
-const rowsEl = document.getElementById('rows');
+// 영재학교 (대상 아님)
+const GIFTED = ['서울과학고', '경기과학고', '대구과학고', '광주과학고', '대전과학고', '한국과학영재학교', '세종과학예술영재학교', '인천과학예술영재학교'];
+
+// 대상이 아닌 특목고 유형
+const EXCLUDE_RULES = [/(예술고|예고)$/, /(체육고|체고)$/, /마이스터고$/];
+
+// ───── 목록 그리기 ─────
+const listEl = document.getElementById('list');
+const ALL = [];
+const norm = s => s.replace(/\s/g, '')
+  .replace(/여자고등학교$/, '여고').replace(/고등학교$/, '고').replace(/여자고$/, '여고').replace(/학교$/, '');
+
+SECTIONS.forEach(sec => {
+  const total = sec.groups.reduce((a, g) => a + g[1].length, 0);
+  const card = document.createElement('section');
+  card.className = 'card';
+  card.innerHTML = `<div class="card-h"><h2>${sec.title}</h2>${sec.type ? '' : `<span>${total}개교</span>`}</div>${
+    sec.groups.map(([t, l]) => `<div class="grp">${t ? `<div class="grp-t">${t}<small>${l.length}</small></div>` : ''}<div class="chips">${
+      l.map(n => `<span class="chip">${n}</span>`).join('')}</div></div>`).join('')}`;
+  document.getElementById('col' + sec.col).appendChild(card);
+  const chips = card.querySelectorAll('.chip');
+  let i = 0;
+  sec.groups.forEach(([t, l]) => l.forEach(n => {
+    if (!sec.type) ALL.push({ name: n, c: sec.c, grp: t, el: chips[i], keys: [n, ...(ALIAS[n] || [])].map(norm) });
+    i++;
+  }));
+});
+const typeChips = [...listEl.querySelector('.card').querySelectorAll('.chip')];
+for (const [t, l] of Object.entries(SP_LIST)) {
+  const el = typeChips.find(c => c.textContent === t);
+  l.forEach(n => {
+    const alt = [n.replace(/외고$/, '외국어고'), n.replace(/과학고$/, '과고'), n.replace(/이화외고$/, '이화여자외고')].filter(x => x !== n);
+    ALL.push({ name: n, c: 'sp', grp: t, el, keys: [n, ...alt].map(norm) });
+  });
+}
+
+// ───── 검색 ─────
 const q = document.getElementById('q');
-const sres = document.getElementById('sres');
+const qx = document.getElementById('qx');
+const res = document.getElementById('res');
+const labelOf = s => CAT_NAME[s.c] + (s.grp ? ` · ${s.grp}` : '');
 
-rowsEl.innerHTML = SCHOOLS.map(([r, list]) =>
-  `<div class="box"><h3>${r}<small>${list.length}개교</small></h3><div class="chips">${
-    list.map(s => `<span class="chip" data-r="${r}">${s}</span>`).join('')}</div></div>`).join('');
-document.getElementById('total').textContent = `총 ${SCHOOLS.reduce((a, [, l]) => a + l.length, 0)}개교`;
-
-// 띄어쓰기 무시, '고등학교' → '고'
-const norm = s => s.replace(/\s/g, '').replace(/고등학교$/, '고').replace(/학교$/, '');
+function card(ok, name, tag, sm = '') {
+  res.innerHTML = `<div class="rcard ${ok ? 'ok' : 'no'}"><div class="mk">${ok ? '✓' : '✕'}</div><div>${
+    name ? `<div class="nm">${name}</div>` : ''}<div class="tg">${tag}</div>${sm ? `<div class="sm">${sm}</div>` : ''}</div></div>`;
+  res.classList.add('on');
+}
+function mark(els) {
+  listEl.querySelectorAll('.chip.hit').forEach(c => c.classList.remove('hit'));
+  els.forEach(e => e && e.classList.add('hit'));
+  listEl.classList.toggle('filtering', els.length > 0);
+}
+function showOne(s) { card(true, s.name, labelOf(s) + ' 해당'); mark([s.el]); }
 
 function search() {
-  const v = norm(q.value);
-  const chips = [...rowsEl.querySelectorAll('.chip')];
-  chips.forEach(c => c.classList.remove('hit'));
-  rowsEl.classList.remove('filtering');
-  sres.className = 'sres';
-  sres.textContent = '';
-  if (!v) return;
+  const raw = q.value.trim();
+  const v = norm(raw);
+  qx.classList.toggle('on', raw !== '');
+  res.className = 'res';
+  res.innerHTML = '';
+  if (!v) { mark([]); return; }
 
-  const hits = chips.filter(c => c.textContent.includes(v) || norm(c.textContent) === v);
-  const exact = hits.filter(c => c.textContent === v || c.textContent === v + '고');
-  hits.forEach(c => c.classList.add('hit'));
-  rowsEl.classList.add('filtering');
+  const exact = ALL.filter(s => s.keys.some(k => k === v || k === v + '고'));
+  const hits = exact.length ? exact : ALL.filter(s => s.keys.some(k => k.includes(v)));
 
-  if (exact.length === 1 || hits.length === 1) {
-    const c = exact[0] || hits[0];
-    sres.className = 'sres ok';
-    sres.textContent = `✔ ${c.textContent}는 본원지정우수고입니다. (${c.dataset.r})`;
-  } else if (hits.length > 1) {
-    sres.className = 'sres ok';
-    sres.textContent = `${hits.length}개 학교가 검색되었습니다.`;
-  } else {
-    sres.className = 'sres no';
-    sres.textContent = '본원지정우수고 목록에 없는 학교입니다. 특목고·전국·광역 자사고 해당 여부를 확인해 주세요.';
+  if (hits.length === 1) { showOne(hits[0]); return; }
+  if (hits.length > 1) {
+    res.innerHTML = `<div class="rlist"><div class="cnt">${hits.length}개 학교가 검색되었습니다</div>${
+      hits.map(s => `<button type="button" data-i="${ALL.indexOf(s)}"><span>${s.name}</span><small>${labelOf(s)}</small></button>`).join('')}</div>`;
+    res.classList.add('on');
+    mark(hits.map(s => s.el));
+    return;
   }
+  if (GIFTED.some(g => norm(g) === v || norm(g) === v + '고')) { card(false, raw, '영재학교는 대상에 포함되지 않습니다'); mark([]); return; }
+  if (v.length >= 3 && EXCLUDE_RULES.some(re => re.test(v))) { card(false, raw, '예술고·체육고·마이스터고는 대상에 포함되지 않습니다'); mark([]); return; }
+  card(false, '', '검색된 학교가 없습니다', "학교명을 줄여서 검색해 보세요. (예: '분당중앙' → '분당')");
+  mark([]);
 }
+
 q.addEventListener('input', search);
-document.getElementById('qClear').addEventListener('click', () => { q.value = ''; search(); q.focus(); });
+q.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); q.blur(); } });
+qx.addEventListener('click', () => { q.value = ''; search(); q.focus(); });
+res.addEventListener('click', e => {
+  const b = e.target.closest('button[data-i]');
+  if (!b) return;
+  const s = ALL[+b.dataset.i];
+  q.value = s.name;
+  qx.classList.add('on');
+  showOne(s);
+  q.blur();
+});
 </script>
 </body>
 </html>
